@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Голосовой помощник — MSU</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #0f172a;
+        background: linear-gradient(180deg, #e1f6ff 0%, #bbf7ff 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .page {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Шапка */
+      .topbar {
+        padding: 18px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.6);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: #0ea5e9;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(14, 165, 233, 0.35);
+      }
+
+      .brand-text-main {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .brand-text-sub {
+        font-size: 12px;
+        color: #64748b;
+      }
+
+      /* Меню */
+      .nav {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .nav-link {
+        font-size: 14px;
+        font-weight: 500;
+        color: #0f172a;
+        text-decoration: none;
+        transition: color 0.15s ease;
+      }
+
+      .nav-link:hover {
+        color: #0ea5e9;
+      }
+
+      /* Основной контент */
+      .layout {
+        flex: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 40px;
+        padding: 40px;
+        max-width: 1200px;
+        margin: 0 auto 40px;
+        align-items: center;
+      }
+
+      .hero-title {
+        font-size: 34px;
+        line-height: 1.15;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .hero-subtitle {
+        font-size: 15px;
+        color: #475569;
+        margin-bottom: 18px;
+        max-width: 460px;
+      }
+
+      .hero-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+        font-size: 14px;
+        color: #0f172a;
+      }
+
+      .hero-list li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .hero-list li::before {
+        content: "●";
+        font-size: 8px;
+        color: #0ea5e9;
+      }
+
+      .status-ready {
+        margin-top: 16px;
+        font-size: 13px;
+        color: #047857;
+        background: #dcfce7;
+        padding: 6px 12px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .status-ready::before {
+        content: "🟢";
+      }
+
+      /* Карточка ассистента */
+      .card {
+        background: #ffffff;
+        border-radius: 32px;
+        padding: 32px 40px;
+        max-width: 480px;
+        width: 100%;
+        box-shadow: 0 25px 60px rgba(15, 23, 42, 0.18);
+        text-align: center;
+      }
+
+      .title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .subtitle {
+        font-size: 14px;
+        color: #4b5563;
+        margin-bottom: 20px;
+      }
+
+      .btn {
+        width: 100%;
+        border-radius: 999px;
+        border: none;
+        padding: 14px 20px;
+        font-size: 16px;
+        font-weight: 500;
+        background: #000;
+        color: #fff;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .btn.secondary {
+        background: #e5e7eb;
+        color: #111827;
+      }
+
+      .btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .status {
+        margin-top: 8px;
+        font-size: 13px;
+        color: #6b7280;
+        text-align: left;
+      }
+
+      .status span {
+        font-weight: 500;
+        color: #111827;
+      }
+
+      .footer-note {
+        text-align: center;
+        font-size: 11px;
+        color: #94a3b8;
+        padding: 16px 0 18px;
+      }
+
+      /* Адаптив */
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+          gap: 32px;
+          padding: 24px;
+        }
+
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+
+        .nav {
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        .card {
+          margin: 0 auto;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-C5Atc830.js"></script>
+  </head>
+
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-logo">MSU</div>
+          <div>
+            <div class="brand-text-main">Marine Service Ukraine</div>
+            <div class="brand-text-sub">Голосовой ассистент клиентов</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a href="https://msu.company" class="nav-link">Главная</a>
+          <a href="https://msu.company/#whyarewe" class="nav-link">Почему мы</a>
+          <a href="https://msu.company/#services" class="nav-link">Услуги</a>
+          <a href="https://msu.company/#wearetrusted" class="nav-link">Нам доверяют</a>
+          <a href="https://msu.company/#otsledit" class="nav-link">Отследить груз</a>
+          <a href="https://msu.company/freight/" class="nav-link">Заявка на фрахт</a>
+          <a href="https://msu.company/#123" class="nav-link">Контакты</a>
+        </nav>
+      </header>
+
+      <main class="layout">
+        <section class="hero">
+          <h1 class="hero-title">Ваш персональный помощник MSU</h1>
+          <p class="hero-subtitle">
+            Задайте вопрос про доставку, фрахт или отслеживание груза — ассистент подскажет так,
+            будто вы разговариваете с живым менеджером.
+          </p>
+
+          <ul class="hero-list">
+            <li>Отвечает на типовые вопросы клиентов 24/7</li>
+            <li>Помогает с базовой навигацией по услугам компании</li>
+            <li>Экономит время вам и вашей команде</li>
+          </ul>
+
+          <div class="status-ready">Ассистент готов к разговору</div>
+        </section>
+
+        <section class="card">
+          <div class="title">Нужна помощь?</div>
+          <div class="subtitle">
+            Нажми кнопку, дай доступ к микрофону и поговори с голосовым ассистентом.
+          </div>
+
+          <button class="btn" id="startButton">▶️ Начать разговор</button>
+          <button class="btn secondary" id="stopButton" disabled>⏹ Остановить</button>
+
+          <div class="status">
+            Статус подключения: <span id="connectionStatus">отключено</span><br />
+            Состояние агента: <span id="agentStatus">ожидает</span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer-note">
+        Страница голосового ассистента MSU. Для возврата на сайт перейдите на
+        <a href="https://msu.company" style="color: #0ea5e9; text-decoration: none;">главную страницу</a>.
+      </footer>
+    </div>
+
+    <!-- JS ассистента -->
+  </body>
+</html>
